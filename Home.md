@@ -33,12 +33,22 @@ A feature present in a lot of modern servers, as players win minigames against e
 - After the season ends, the top 3 players earn 10000, 5000, and 2500 SPoints respectively.
 
 ## Leagues System
-A system that works similar to [the tops system](https://github.com/EraOSBeta/overclocked/wiki/Home/#server-tops-system), but is also quite different
+A system that works similar to [the tops system](https://github.com/EraOSBeta/overclocked/wiki/Home/#server-tops-system), but is also quite different.
 
-- All servers placed in the same directory will share this leaderboard
-- Each "season" ends after 7 days instead of 30
-- No one gets any SPoints as a reward
-- There is never a full reset for leagues
+- All servers placed in the same directory will share this leaderboard.
+- Each "season" ends after 7 days instead of 30.
+- No one gets any SPoints as a reward.
+- There is never a full reset for leagues.
 - There are 6 "leagues" with each player starting at the bottom league. At the end of each season, each league is cut in half, with the top half players climbing to the next league and the worse half of them being placed in the previous league (unless in the top league, where the top half remains in the same league; in addition, if a player is neither part of the top or bottom half in any league, they simply remain in their current league). After the placements are done, the bottom league is purged, leaving fresh space for new competitors.
 
 This system was originally planned to be used to make some servers exclusive to certain leagues, allowing a better competitive space for those who want to play with people their own size and for people not interested in casual play; however, that aspect was never introduced due to time, playerbase, and resource limitations.
+
+## AltLstr
+An alternative implementation of Ballistica's Lstr, made since custom Lstrs are not supported.
+
+- Needs the player to confirm their language using the `/lang` command.
+- Only works with screenmessages.
+- Currently supports English and Persian by default.
+
+## Commands System
+A list of all the commands players can send in the chat
