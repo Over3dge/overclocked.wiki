@@ -1,11 +1,35 @@
 # Server Features
-### NOTE: This section assumes that all of your OVERCLOCKED servers are running the same version and have the directory of their server executable placed in the same directory, otherwise your results will vary
-
+### EXPECTED SERVER ENVIRONMENT
+This is an example of what your servers directory could look like and this example will be used for our demonstrations:
 ```
 server_root
 |
 └───bso_server_data
-|   |   ...
+|   |   galliancenames.json
+|   |   ginfo.json
+|   |   glang.json
+|   |   gleagues.json
+|   |   gshop.json
+|   |
+|   └───gallianceinvites
+|   |   |   ...
+|   |
+|   └───galliances
+|   |   |   ...
+|   |
+|   └───gstats
+|   |   |   anon.json
+|   |   |   ...
+|   |
+|   └───superdata
+|       |
+|       └───ffa
+|       |   |   tops.json
+|       |
+|       └───teams
+|       |   |   tops.json
+|       |
+|       |   ...
 |
 └───ffa1
 |   |   ballisticakit_server
@@ -21,6 +45,7 @@ server_root
 |   └───dist
 |       |   ...
 |
+|   ...
 ```
 
 At first OVERCLOCKED was a package of BombSquad server scripts that I was writing for a server I used to host; many features added at that time are still in the project to this day and even though they're quite messy, they have been cleaned up enough to have them be used by others. Here's a list of features server owners and players of those servers can utilize:
