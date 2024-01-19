@@ -24,3 +24,10 @@ server_root
 ```
 
 At first OVERCLOCKED was a package of BombSquad server scripts that I was writing for a server I used to host; many features added at that time are still in the project to this day and even though they're quite messy, they have been cleaned up enough to have them be used by others. Here's a list of features server owners and players of those servers can utilize:
+
+## Server Tops System
+A feature present in a lot of modern servers, as players win minigames against eachother, they earn points that help them climb a leaderboard exclusive to that server until they become the "top" of that server. After some amount of time passes the top few players get a reward at the end of that "season", with all the scores resetting afterwards.
+
+- In OVERCLOCKED, servers with the same "super_dir" in their config.yaml files will share the same leaderboards. Useful for when you have two of the same server. (eg "MyServer | FFA 1" and "MyServer | FFA 2" which use the same configuration can both set their super_dir to "ffa", sharing their Tops Leaderboard)
+- Each "season" ends after 30 days. (2592000 seconds after the start of the season. Note that a season doesn't end after exactly this amount of time, instead it ends after a player earns a spot in the new season, the new season also starts from this point in time. This means that the exact time of season endings and beginnings are unpredictable)
+- After the season ends, the top 3 players earn 10000, 5000, and 2500 SPoints respectively.
