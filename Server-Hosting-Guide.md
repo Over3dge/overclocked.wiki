@@ -6,7 +6,7 @@ OVERCLOCKED is mostly licensed under AGPL-3.0-or-later, with some parts being av
   - https://choosealicense.com/licenses/mit/
 
 ### PRIOR KNOWLEDGE
-This guide assumes that you have the knowledge needed to host a regular BombSquad server. If you don't, you should try and learn that before heading over here
+This guide assumes that you have the knowledge needed to host a regular BombSquad server. If you don't, you should try and learn that before heading over here.
 
 ### EXPECTED SERVER ENVIRONMENT
 This is an example of what your servers directory could look like and this example will be used for our demonstrations:
@@ -66,17 +66,17 @@ A feature present in a lot of modern servers, as players win minigames against e
 
 - In OVERCLOCKED, servers with the same "super_dir" in their config.yaml files will share the same leaderboards. Useful for when you have multiple of the same server. (eg "MyServer | FFA 1" and "MyServer | FFA 2" which use the same configuration can both set their super_dir to "ffa", sharing their Tops Leaderboard)
 - Each "season" ends after 30 days. (2592000 seconds after the start of the season. Note that a season doesn't end after exactly this amount of time, instead it ends after a player earns a spot in the new season, the new season also starts from this point in time. This means that the exact time of season endings and beginnings are unpredictable)
-- After the season ends, the top 3 players earn 10000, 5000, and 2500 SPoints respectively.
+- After the season ends, the top 3 players earn 10000, 5000, and 2500 SPoints respectively
 - Tops data is stored in `server_root/bso_server_data/superdata/${SUPER_DIR}/tops.json`
 
 ## Leagues System
 A system that works similar to [the tops system](https://github.com/EraOSBeta/overclocked/wiki/Home/#server-tops-system), but is also quite different.
 
-- All servers placed in the same directory will share this leaderboard.
-- Each "season" ends after 7 days (604800 seconds; same season beginning/ending method as the tops system) instead of 30.
-- No one gets any SPoints as a reward.
-- There is never a full reset for leagues.
-- There are 6 "leagues" with each player starting at the bottom league. At the end of each season, each league is cut in half, with the top half players climbing to the next league and the worse half of them being placed in the previous league (unless in the top league, where the top half remains in the same league; in addition, if a player is neither part of the top or bottom half in any league, they simply remain in their current league). After the placements are done, the bottom league is purged, leaving fresh space for new competitors.
+- All servers placed in the same directory will share this leaderboard
+- Each "season" ends after 7 days (604800 seconds; same season beginning/ending method as the tops system) instead of 30
+- No one gets any SPoints as a reward
+- There is never a full reset for leagues
+- There are 6 "leagues" with each player starting at the bottom league. At the end of each season, each league is cut in half, with the top half players climbing to the next league and the worse half of them being placed in the previous league (unless in the top league, where the top half remains in the same league; in addition, if a player is neither part of the top or bottom half in any league, they simply remain in their current league). After the placements are done, the bottom league is purged, leaving fresh space for new competitors
 - Leagues data is stored in `server_root/bso_server_data/gleagues.json`
 
 This system was originally planned to be used to make some servers exclusive to certain leagues, allowing a better competitive space for those who want to play with people their own size and for people not interested in casual play; however, that aspect was never introduced due to time, playerbase, and resource limitations.
@@ -84,16 +84,17 @@ This system was originally planned to be used to make some servers exclusive to 
 ## AltLstr
 An alternative implementation of Ballistica's Lstr, made since custom Lstrs are not supported.
 
-- Needs the player to confirm their language using the `/lang` command.
-- Only works with screenmessages.
-- Currently supports English and Persian by default.
+- Needs the player to confirm their language using [the `/lang` command](https://github.com/Over3dge/overclocked/wiki/Server-Player-Commands#lang)
+- Only works with screenmessages
+- Currently supports English and Persian by default
 - AltLstr values are pulled from `server_root/bso_server_data/glang.json`
 
 ## VIP Accounts
 Any account with `vip@other` in its inventory will be considered a VIP account and will receive the following perks:
 
 - Double SPoints from finishing games
-- Random powerup from daily login rewards
+- Free wheel from daily login rewards
+- Free random powerup from daily login rewards
 - Double SPoint cap for daily login rewards
 - Infinite free custom tags
 - VIP tag
@@ -102,7 +103,7 @@ Any account with `vip@other` in its inventory will be considered a VIP account a
 In order to stop many problems caused by logged out players joining OVERCLOCKED servers, an "anonymous" server account was added under the name of "ANON" that is shared between all logged out users, this account is normally unable to chat and use the commands system because of how BombSquad works, this account's data is stored in `server_root/bso_server_data/gstats/anon.json`, next to where all player data is stored.
 
 ## Commands System
-A system accessible to all players through the BombSquad chat. Some commands need extra configuration to work.
+A system accessible to all players through the BombSquad chat. An extensive list of commands can be found [here](https://github.com/Over3dge/overclocked/wiki/Server-Player-Commands). Some commands need extra configuration to work.
 
 # Extra Configurations
 Other than the `config.yaml` file in each server, OVERCLOCKED has some extra global configurations in `server_root/bso_server_data` that need to be changed in order to enable certain commands and extra functionality. Example files will be used here for demonstration, however it is recommended that you use your own configuration files instead of the example files in order to make your server unique.
@@ -140,14 +141,14 @@ This file is supposed to contain some general information about the servers you 
 `"staff_list"` is a dict with the pb-id of the servers' staff team and their roles. This doesn't give the staff any special powers and simply adds a tag above them while in-game
 
 - You can find your pb-id by opening BombSquad, going to `Settings -> Advanced -> Send Info`, typing `getaccountid` and hitting Send
-- possible roles for staff members are `"Owner"`, `"Manager"`, or `"Moderator"`
+- possible roles for staff members are `"owner"`, `"manager"`, or `"moderator"`
 
-`"wgc0"`, `"wbc0"`, `"wgc1"`, `"wbc1"`, `"wgc2"`, `"wbc2"`, `"wgc3"`, and `"wbc3"` are lists used by `/wheel spin` to determine what should happen once the wheel has spun. each of them is selected based on the conditions good luck and no chaos, bad luck and no chaos, good luck and chaos 1, bad luck and chaos 1, good luck and chaos 2, bad luck and chaos 2, good luck and chaos 3, and bad luck and chaos 3 in that order. once one of them is selected, one of the actions inside that list is randomly selected and executed
+`"wgc0"`, `"wbc0"`, `"wgc1"`, `"wbc1"`, `"wgc2"`, `"wbc2"`, `"wgc3"`, and `"wbc3"` are lists used by [the `/wheel` command](https://github.com/Over3dge/overclocked/wiki/Server-Player-Commands#wheel) to determine what should happen once the wheel has spun. each of them is selected based on the conditions: good luck and no chaos, bad luck and no chaos, good luck and chaos 1, bad luck and chaos 1, good luck and chaos 2, bad luck and chaos 2, good luck and chaos 3, and bad luck and chaos 3 in that order. once one of them is selected, one of the actions inside that list is randomly selected and executed
 
 - There are yet no clear documentations on how wheel actions can be made, but you can check the game files to fully understand them or try to learn through trial and error with the example configuration
 
 ### gshop.json
-This file is supposed to contain prices for buying items and instructions on how certain types of items work. Example:
+This file is supposed to contain prices for buying items using [the `/shop` command](https://github.com/Over3dge/overclocked/wiki/Server-Player-Commands#shop) and instructions on how certain types of items work with [the `/equip` command](https://github.com/Over3dge/overclocked/wiki/Server-Player-Commands#equip). Example:
 ```
 {"trail": {"spark": {"price": 100, "eactions": [["emitfx", {"count": 5, "scale": 0.5, "spread": 0.5, "chunk_type": "spark"}], ["emitfx", {"count": 5, "scale": 0.5, "spread": 0.5, "chunk_type": "spark", "emit_type": "stickers"}], 0.2]}}, "glow": {"rainbow": {"price": 500, "eactions": {"radius": 0.5, "intensity": 0.5, "height_attenuated": false, "color": "rainbow"}}, "red": {"price": 200, "eactions": {"radius": 0.5, "intensity": 0.6, "height_attenuated": false, "color": "1 0 0"}}}, "emote": {"celebrate": {"price": 100}, "wave": {"price": 50}}, "powerup": {"punch": {"price": 10}, "health": {"price": 30}}, "other": {"tag": {"price": 250}, "wheel": {"price": 5}}}
 ```
