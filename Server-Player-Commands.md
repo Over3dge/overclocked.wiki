@@ -12,7 +12,7 @@ This command can be used to create, join, or manage a player alliance.
   - this only works for private alliances; public alliances can be joined by using the alliance's name instead of an invite code
   - regular members are unable to generate an invitation code for private alliances
   - replace `USE_COUNT` with the actual number of times you want the invite to be usable before expiry
-- `/alliance join `INVITE_CODE` makes you join an alliance using their invitation code or name
+- `/alliance join INVITE_CODE` makes you join an alliance using their invitation code or name
   - replace `INVITE_CODE` with the actual invitation code of the alliance (or their name if they're a public alliance)
 - `/alliance leave` makes you leave your alliance
 - `/alliance destroy` fully deletes your alliance
