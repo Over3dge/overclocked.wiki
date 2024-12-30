@@ -1,1 +1,0 @@
-[Game Jolt](https://gamejolt.com/games/overclocked/867312) | [Discord](https://discord.gg/y3qubj8BmT)
